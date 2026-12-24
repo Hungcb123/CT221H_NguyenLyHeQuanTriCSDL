@@ -69,7 +69,7 @@ function ForecastRows({ rows }: { rows: ForecastResult[] }) {
                 {r.tenSP || `#${r.maSP}`}
                 <small>{new Date(r.ngayDuBao).toLocaleDateString("vi-VN")}</small>
               </td>
-              <td>{r.soLuongDuBaoTieuThu}</td>
+              <td>{Math.round(r.soLuongDuBaoTieuThu).toLocaleString("vi-VN")}</td>
               <td>{r.soLuongTonHienTai}</td>
               <td>{r.soLuongDeXuatNhap}</td>
               <td>
@@ -360,7 +360,7 @@ export default function AIPage() {
                 {rankedProducts.map((row, index) => (
                   <tr key={row.maSP}>
                     <td>{index + 1}</td><td>{row.tenSP}</td>
-                    <td>{row.soLuongDuBaoTieuThu.toLocaleString("vi-VN", { maximumFractionDigits: 2 })} {row.donViTinh}</td>
+                    <td>{Math.round(row.soLuongDuBaoTieuThu).toLocaleString("vi-VN")} {row.donViTinh}</td>
                     <td>{row.soLuongTonHienTai}</td><td>{row.soLuongDeXuatNhap}</td>
                   </tr>
                 ))}

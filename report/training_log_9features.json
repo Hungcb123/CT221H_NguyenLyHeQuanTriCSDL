@@ -1,0 +1,142 @@
+{
+  "trained_at": "2026-11-23 19:26:21",
+  "elapsed_seconds": 305.64,
+  "seed": 42,
+  "feature_cols": [
+    "UnitPrice",
+    "DayOfWeek",
+    "IsWeekend",
+    "Month",
+    "DayOfMonth",
+    "Lag_1",
+    "Lag_7",
+    "Rolling_Mean_7",
+    "Rolling_Std_7"
+  ],
+  "removed_feature": "ProductId",
+  "split_date": "2025-10-21",
+  "train_samples": 3436,
+  "test_samples": 860,
+  "onnx_size_bytes": 14273,
+  "lightgbm": {
+    "best_lr": 0.1,
+    "trials": [
+      {
+        "lr": 0.01,
+        "best_iter": 500,
+        "rmse": 3.9887,
+        "mae": 2.8497,
+        "r2": 0.9779
+      },
+      {
+        "lr": 0.05,
+        "best_iter": 160,
+        "rmse": 3.9115,
+        "mae": 2.8089,
+        "r2": 0.9787
+      },
+      {
+        "lr": 0.1,
+        "best_iter": 125,
+        "rmse": 3.9038,
+        "mae": 2.8106,
+        "r2": 0.9788
+      }
+    ],
+    "metrics": {
+      "mae": 2.8106,
+      "rmse": 3.9038,
+      "r2": 0.9788,
+      "wapePercent": 4.67,
+      "volumeAccuracyPercent": 95.33,
+      "restockAccuracyPercent": 96.16,
+      "restockPrecisionPercent": 96.23,
+      "restockRecallPercent": 95.51,
+      "restockF1Percent": 95.87,
+      "spoilageRiskAccuracyPercent": 93.72,
+      "spoilageRiskMacroF1Percent": 93.15,
+      "spoilageRiskWeightedF1Percent": 93.73
+    }
+  },
+  "xgboost": {
+    "best_lr": 0.1,
+    "trials": [
+      {
+        "lr": 0.01,
+        "best_iter": 499,
+        "rmse": 4.0455,
+        "mae": 2.929,
+        "r2": 0.9772
+      },
+      {
+        "lr": 0.05,
+        "best_iter": 231,
+        "rmse": 3.8603,
+        "mae": 2.7571,
+        "r2": 0.9793
+      },
+      {
+        "lr": 0.1,
+        "best_iter": 112,
+        "rmse": 3.8504,
+        "mae": 2.7623,
+        "r2": 0.9794
+      }
+    ],
+    "metrics": {
+      "mae": 2.7623,
+      "rmse": 3.8504,
+      "r2": 0.9794,
+      "wapePercent": 4.59,
+      "volumeAccuracyPercent": 95.41,
+      "restockAccuracyPercent": 96.28,
+      "restockPrecisionPercent": 96.24,
+      "restockRecallPercent": 95.76,
+      "restockF1Percent": 96.0,
+      "spoilageRiskAccuracyPercent": 94.07,
+      "spoilageRiskMacroF1Percent": 93.62,
+      "spoilageRiskWeightedF1Percent": 94.08
+    }
+  },
+  "pytorch_mlp": {
+    "best_lr": 0.01,
+    "stopped_epoch": 85,
+    "trials": [
+      {
+        "lr": 0.001,
+        "stopped_epoch": 96,
+        "rmse": 4.5604,
+        "mae": 3.4229,
+        "r2": 0.9711
+      },
+      {
+        "lr": 0.005,
+        "stopped_epoch": 49,
+        "rmse": 4.9851,
+        "mae": 3.808,
+        "r2": 0.9654
+      },
+      {
+        "lr": 0.01,
+        "stopped_epoch": 85,
+        "rmse": 4.4495,
+        "mae": 3.3905,
+        "r2": 0.9724
+      }
+    ],
+    "metrics": {
+      "mae": 3.3905,
+      "rmse": 4.4495,
+      "r2": 0.9724,
+      "wapePercent": 5.63,
+      "volumeAccuracyPercent": 94.37,
+      "restockAccuracyPercent": 94.65,
+      "restockPrecisionPercent": 92.36,
+      "restockRecallPercent": 96.51,
+      "restockF1Percent": 94.39,
+      "spoilageRiskAccuracyPercent": 93.02,
+      "spoilageRiskMacroF1Percent": 92.63,
+      "spoilageRiskWeightedF1Percent": 93.02
+    }
+  }
+}

@@ -52,13 +52,13 @@ public class OnnxInferenceTest {
         try (OrtSession session = env.createSession(modelFile.getAbsolutePath(), opts)) {
             assertNotNull(session, "Session ONNX phải nạp thành công");
 
-            // 4. Chạy suy luận thử nghiệm với input có chuẩn hóa StandardScaler
-            float[] rawInput = new float[]{1.0f, 75000.0f, 5.0f, 1.0f, 10.0f, 15.0f, 48.0f, 45.0f, 46.5f, 4.2f};
-            float[] scaledInput = new float[10];
+            // 4. Chạy suy luận thử nghiệm với input 9 đặc trưng có chuẩn hóa StandardScaler (không dùng ProductId)
+            float[] rawInput = new float[]{75000.0f, 5.0f, 1.0f, 10.0f, 15.0f, 48.0f, 45.0f, 46.5f, 4.2f};
+            float[] scaledInput = new float[rawInput.length];
 
             try (InputStream is = scalerResource.getInputStream()) {
                 JsonNode root = mapper.readTree(is);
-                for (int i = 0; i < 10; i++) {
+                for (int i = 0; i < rawInput.length; i++) {
                     float mean = (float) root.get("mean").get(i).asDouble();
                     float scale = (float) root.get("scale").get(i).asDouble();
                     scaledInput[i] = (rawInput[i] - mean) / scale;

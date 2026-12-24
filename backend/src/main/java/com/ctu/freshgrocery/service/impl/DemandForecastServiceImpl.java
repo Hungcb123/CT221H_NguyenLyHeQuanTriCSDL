@@ -132,8 +132,11 @@ public class DemandForecastServiceImpl implements DemandForecastService {
         try (InputStream inModel = new ClassPathResource("models/best_grocery_demand_model.onnx").getInputStream()) {
             Files.copy(inModel, tempModel, StandardCopyOption.REPLACE_EXISTING);
         }
-        try (InputStream inData = new ClassPathResource("models/best_grocery_demand_model.onnx.data").getInputStream()) {
-            Files.copy(inData, tempData, StandardCopyOption.REPLACE_EXISTING);
+        ClassPathResource dataResource = new ClassPathResource("models/best_grocery_demand_model.onnx.data");
+        if (dataResource.exists()) {
+            try (InputStream inData = dataResource.getInputStream()) {
+                Files.copy(inData, tempData, StandardCopyOption.REPLACE_EXISTING);
+            }
         }
 
         return tempModel.toFile();
@@ -298,15 +301,14 @@ public class DemandForecastServiceImpl implements DemandForecastService {
         if (session == null) throw new AppException(HttpStatus.SERVICE_UNAVAILABLE, "Mô hình dự báo chưa sẵn sàng.");
         long startTime = System.currentTimeMillis();
 
-        // 1. Xây dựng vector 10 đặc trưng chuỗi thời gian:
-        // [ProductId, UnitPrice, DayOfWeek, IsWeekend, Month, DayOfMonth, Lag_1, Lag_7, Rolling_Mean_7, Rolling_Std_7]
+        // 1. Xây dựng vector 9 đặc trưng chuỗi thời gian (không dùng ProductId để tránh ngoại suy theo mã SP mới):
+        // [UnitPrice, DayOfWeek, IsWeekend, Month, DayOfMonth, Lag_1, Lag_7, Rolling_Mean_7, Rolling_Std_7]
         float dayOfWeek = (float) (targetDate.getDayOfWeek().getValue() - 1); // 0: Thứ 2 ... 6: Chủ nhật (theo Python)
         float isWeekend = (dayOfWeek == 5.0f || dayOfWeek == 6.0f) ? 1.0f : 0.0f;
         float month = (float) targetDate.getMonthValue();
         float dayOfMonth = (float) targetDate.getDayOfMonth();
 
         float[] rawFeatures = new float[]{
-                productId.floatValue(),
                 unitPrice.floatValue(),
                 dayOfWeek,
                 isWeekend,
@@ -385,9 +387,8 @@ public class DemandForecastServiceImpl implements DemandForecastService {
                 ? "Đã tự động tạo bản ghi [CANH_BAO_RUI_RO_THUC_PHAM] trong bảng NhatKyCanhBao!"
                 : null;
 
-        // Tổng hợp map 10 features phục vụ đối chứng minh bạch
+        // Tổng hợp map 9 features phục vụ đối chứng minh bạch
         Map<String, Object> featuresUsed = new LinkedHashMap<>();
-        featuresUsed.put("ProductId", productId);
         featuresUsed.put("UnitPrice", unitPrice);
         featuresUsed.put("DayOfWeek", (int) dayOfWeek);
         featuresUsed.put("IsWeekend", (int) isWeekend);
